@@ -13,7 +13,7 @@ class OracleConfig:
 
     # Multi-scale proposal generation
     pyramid_scales: Tuple[float, ...] = (1.0, 0.707, 0.5)
-    min_area_ratio: float = 0.0006
+    min_area_ratio: float = 0.0018
     max_area_ratio: float = 0.25
     min_solidity: float = 0.52
     min_circularity: float = 0.20
@@ -21,8 +21,8 @@ class OracleConfig:
     max_aspect_ratio: float = 2.60
 
     # Watershed splitting for touching/overlapping fruits
-    watershed_rel_dist_thresh: float = 0.36
-    watershed_min_peak_dist: int = 14
+    watershed_rel_dist_thresh: float = 0.45
+    watershed_min_peak_dist: int = 18
 
     # Fine-stage ROI refinement
     roi_pad_ratio: float = 0.12
@@ -38,7 +38,7 @@ class OracleConfig:
 
     # Adaptive matching & multi-exemplar aggregation
     top_k_exemplars: int = 3
-    nearest_blend: float = 0.65  # blend between min distance and top-k mean distance
+    nearest_blend: float = 0.92  # preserve multi-modal appearances (e.g. red vs green apples)
     feature_weight_floor: float = 0.05
     feature_weight_ceiling: float = 0.45
 

@@ -89,8 +89,8 @@ class AdaptiveEvidenceMatcher:
             reliability = 1.0 / (1.0 + std_within)
             raw_weights[key] = discrimination * reliability
 
-            # Scale sensitivity parameter gamma from exemplar separation
-            self.feature_gammas[key] = float(np.clip(2.4 / max(d_between, 0.25), 2.0, 6.0))
+            # Scale sensitivity parameter gamma from exemplar separation (capped to avoid harsh penalties)
+            self.feature_gammas[key] = float(np.clip(1.6 / max(d_between, 0.35), 1.5, 3.2))
 
         # Normalize with floor/ceiling bounds so no single cue dominates blindly
         total = sum(raw_weights.values()) or 1.0
@@ -131,7 +131,12 @@ class AdaptiveEvidenceMatcher:
                 for k in FEATURE_KEYS
             )
             geom_score = float(np.exp(log_geom))
-            class_scores[cls] = 0.30 * arith_score + 0.70 * geom_score
+            raw_score = 0.50 * arith_score + 0.50 * geom_score
+            # Soft veto if any important cue (weight >= 0.10) has a severe mismatch
+            key_cues = [k for k, w in self.feature_weights.items() if w >= 0.10] or list(FEATURE_KEYS)
+            min_key_sim = min(per_feat_sim[k] for k in key_cues)
+            veto_factor = 0.20 + 0.80 * min(1.0, min_key_sim / 0.28)
+            class_scores[cls] = raw_score * veto_factor
             feature_sims[cls] = per_feat_sim
             best_ex_idx = int(np.argmin(total_ex_dists))
             nearest_sources[cls] = items[best_ex_idx].source

@@ -31,12 +31,17 @@ def _auto_canny(gray: np.ndarray, sigma: float = 0.33) -> np.ndarray:
 
 
 def _compute_saliency_mask(img_bgr: np.ndarray) -> np.ndarray:
-    """Color-agnostic foreground mask using border background Lab distance + Otsu."""
+    """Color-agnostic foreground mask combining center-surround & border Lab contrast."""
     h, w = img_bgr.shape[:2]
     lab = cv2.GaussianBlur(img_bgr, (5, 5), 0)
     lab = cv2.cvtColor(lab, cv2.COLOR_BGR2LAB).astype(np.float32)
 
-    # Sample border pixels (robust against center objects)
+    # Center-surround local contrast (robust on textured/multi-region backgrounds like wood + tiles)
+    k = max(31, (min(h, w) // 4) | 1)
+    surr = cv2.GaussianBlur(lab, (k, k), 0)
+    local_dist = np.linalg.norm(lab[:, :, 1:] - surr[:, :, 1:], axis=2)
+
+    # Border background distance (effective on uniform backgrounds)
     b = max(4, min(h, w) // 18)
     border_pixels = np.concatenate([
         lab[:b, :, :].reshape(-1, 3),
@@ -46,11 +51,13 @@ def _compute_saliency_mask(img_bgr: np.ndarray) -> np.ndarray:
     ], axis=0)
     bg_med = np.median(border_pixels, axis=0)
     bg_mad = np.median(np.abs(border_pixels - bg_med), axis=0) + 6.0
+    border_dist = np.sqrt(np.sum(((lab - bg_med) / bg_mad) ** 2, axis=2))
 
-    # Normalized Lab distance from background
-    dist = np.sqrt(np.sum(((lab - bg_med) / bg_mad) ** 2, axis=2))
-    dist_u8 = cv2.normalize(dist, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
-    _, mask = cv2.threshold(dist_u8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    # Normalize and combine both cues
+    local_u8 = cv2.normalize(local_dist, None, 0, 255, cv2.NORM_MINMAX).astype(np.float32)
+    border_u8 = cv2.normalize(border_dist, None, 0, 255, cv2.NORM_MINMAX).astype(np.float32)
+    comb_u8 = np.clip(0.55 * local_u8 + 0.45 * border_u8, 0, 255).astype(np.uint8)
+    _, mask = cv2.threshold(comb_u8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     return mask
 
 
@@ -73,9 +80,11 @@ def _compute_exemplar_backproj_mask(
             bp = cv2.calcBackProject([hsv], [0, 1], hist, [0, 180, 0, 256], 1.0)
             combined = np.maximum(combined, bp.astype(np.float32))
 
-    combined = cv2.GaussianBlur(combined, (7, 7), 0)
+    combined = cv2.GaussianBlur(combined, (9, 9), 0)
     comb_u8 = np.clip(combined, 0, 255).astype(np.uint8)
     _, mask = cv2.threshold(comb_u8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    close_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, close_k)
     return mask
 
 
@@ -101,7 +110,7 @@ def _watershed_split(bin_mask: np.ndarray, config: OracleConfig) -> List[np.ndar
         if max_val < 4.0:
             continue
 
-        win = max(5, config.watershed_min_peak_dist | 1)
+        win = max(config.watershed_min_peak_dist | 1, int(min(bin_mask.shape[:2]) * 0.055) | 1)
         local_max = (dist == maximum_filter(dist, size=win))
         thresh = config.watershed_rel_dist_thresh * max_val
         peaks = (local_max & (dist >= thresh)).astype(np.uint8)
