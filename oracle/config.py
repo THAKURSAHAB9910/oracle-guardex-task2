@@ -21,7 +21,7 @@ class OracleConfig:
     max_aspect_ratio: float = 2.60
 
     # Watershed splitting for touching/overlapping fruits
-    watershed_rel_dist_thresh: float = 0.45
+    watershed_rel_dist_thresh: float = 0.36
     watershed_min_peak_dist: int = 18
 
     # Fine-stage ROI refinement
@@ -43,7 +43,7 @@ class OracleConfig:
     feature_weight_ceiling: float = 0.45
 
     # Open-world rejection & ambiguity gating
-    unknown_score_threshold: float = 0.45
+    unknown_score_threshold: float = 0.42
     ambiguity_margin: float = 0.07
 
     # Duplicate suppression & verification

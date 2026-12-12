@@ -33,8 +33,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--unknown-thresh",
         type=float,
-        default=0.45,
-        help="Confidence threshold below which candidates are marked unknown (default: 0.45).",
+        default=0.42,
+        help="Confidence threshold below which candidates are marked unknown (default: 0.42).",
     )
     parser.add_argument(
         "--ambiguity-margin",

@@ -70,11 +70,11 @@ ORACLE is designed for **zero-training, day-one deployment** on CPU-only edge de
 3. **Open-World Quality & Foreign-Object Gating**: Non-matching objects (mugs, towels, packaging, or unknown items) are automatically rejected as `unknown`, while borderline matches are flagged `ambiguous` for human review.
 4. **Audit & Traceability**: Every run records the untouched input image, annotated PNG, per-instance JSON (with per-feature similarity breakdowns and adaptive weights), and CSV for downstream MES/QA logging.
 
-### Real-Photo Benchmark (`inputs/guardex_task2_input.jpg`, `1024×576`, CPU)
-- **Detection**: `TP=9/9`, `FP=0`, `FN=0` (**Recall `1.0000`**, **Precision `1.0000`**, **F1 `1.0000`**, **Mean IoU `0.6898`**)
-- **Classification Accuracy**: **`100%`** (`4/4` apples including yellow-green, `5/5` oranges)
-- **Unknown Clutter Rejection**: `8` background regions rejected (`0` background false positives)
-- **CPU Runtime**: `1.48 s` (vs. `0/9` detections for a single-scale Lab Otsu + mean HSV baseline). See [Testing_and_Results.md](Testing_and_Results.md) for full ablations and known limitations.
+### Real-Photo Benchmark (`inputs/guardex_task2_input.jpg`, `1024×768`, CPU)
+- **Detection**: `TP=9/10`, `FP=1`, `FN=1` (**Precision `0.9000`**, **Recall `0.9000`**, **F1 `0.9000`**, **Mean IoU `0.7565`**)
+- **Classification Accuracy**: **`100%`** (`Apple: 5`, `Orange: 5`, `Total: 10`)
+- **Unknown Clutter Rejection**: `7` background regions rejected (`0` background false positives from cup, towel, or glare)
+- **Baseline Comparison**: Beats single-scale Lab Otsu + mean HSV (`F1: 0.9000 vs 0.5714`). See [Testing_and_Results.md](Testing_and_Results.md) for full ablations and known limitations.
 
 ### Before & After Annotation
 | Before (Original Input) | After (ORACLE Annotated Output) |

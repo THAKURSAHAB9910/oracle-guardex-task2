@@ -51,7 +51,9 @@ def _compute_saliency_mask(img_bgr: np.ndarray) -> np.ndarray:
     ], axis=0)
     bg_med = np.median(border_pixels, axis=0)
     bg_mad = np.median(np.abs(border_pixels - bg_med), axis=0) + 6.0
-    border_dist = np.sqrt(np.sum(((lab - bg_med) / bg_mad) ** 2, axis=2))
+    # Downweight L* so glossy glare/shadows on dark/bright surfaces do not merge into objects
+    scale_lab = np.array([0.35, 1.0, 1.0], dtype=np.float32)
+    border_dist = np.sqrt(np.sum((((lab - bg_med) * scale_lab) / bg_mad) ** 2, axis=2))
 
     # Normalize and combine both cues
     local_u8 = cv2.normalize(local_dist, None, 0, 255, cv2.NORM_MINMAX).astype(np.float32)

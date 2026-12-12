@@ -1,34 +1,34 @@
 # Testing and Results — ORACLE
 
-## 1. Real Guardex Task 2 Photograph Evaluation (Observed)
-- **Input Image**: `inputs/guardex_task2_input.jpg` (`1024 × 576`)
-- **Ground Truth (Manual Annotation)**: `9` fruits total — **4 apples** (3 red-striped, 1 yellow-green) and **5 oranges** on a wooden cutting board and countertop with ceramic mug, kitchen towel, and tile background distractors.
-- **Exemplars Provided**: 2 apple exemplars (1 red-striped + 1 yellow-green) and 2 orange exemplars.
+## 1. Real User-Captured Guardex Task 2 Photograph Evaluation (Observed)
+- **Input Image**: `inputs/guardex_task2_input.jpg` (`1024 × 768`)
+- **Ground Truth (Manual Annotation)**: `10` fruits total — **5 apples** (red-and-yellow striped) and **5 oranges** on a dark mottled granite countertop with overhead light glare, stainless steel cup, patterned towel, and blue container distractors.
+- **Exemplars Provided**: 2 apple exemplars and 2 orange exemplars.
 - **Outputs Saved**: `outputs/guardex_task2_oracle.png`, `outputs/guardex_task2_oracle.json`, `outputs/guardex_task2_oracle.csv`.
 
 ### Detection & Classification Metrics (IoU ≥ 0.50)
 | Method | TP | FP | FN | Precision | Recall | F1 | Cls Acc | Mean IoU | Runtime (CPU) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **ORACLE (Full)** | **9** | **0** | **0** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **0.6898** | **1477.9 ms** |
-| Simple Baseline (single-scale Lab Otsu + mean HSV) | 0 | 9 | 9 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 23.1 ms |
+| **ORACLE (Full)** | **9** | **1** | **1** | **0.9000** | **0.9000** | **0.9000** | **1.0000** | **0.7565** | **9370.7 ms** |
+| Simple Baseline (single-scale Lab Otsu + mean HSV) | 6 | 5 | 4 | 0.5455 | 0.6000 | 0.5714 | 1.0000 | 0.7390 | 49.4 ms |
 
-- **Duplicates**: `0` duplicate detections (`4` apples + `5` oranges = `9` total fruits).
-- **Unknown / Uncertain Handling**: `8` background clutter proposals (mug, towel, cabinet edges) were rejected as `unknown` (`scores: 0.125 – 0.242`), with `0` false-positive background classifications.
-- **Learned Adaptive Feature Weights**: `hsv_hist: 0.235`, `lab_ab_hist: 0.232`, `lbp_hist: 0.160`, `lab_l_hist: 0.139`, `shape: 0.119`, `hog: 0.115`.
+- **Instance Counts**: `Apple: 5`, `Orange: 5`, `Total: 10` (`0` duplicate detections).
+- **Unknown / Uncertain Handling**: `7` background clutter proposals (stainless cup, towel, granite glare/edges) were rejected as `unknown` (`scores: 0.120 – 0.345`), with `0` background false positives.
+- **Learned Adaptive Feature Weights**: `hsv_hist: 0.273`, `lab_ab_hist: 0.229`, `lab_l_hist: 0.176`, `hog: 0.119`, `lbp_hist: 0.104`, `shape: 0.098`.
 
-### Feature Ablation Study (Real Guardex Photograph)
+### Feature Ablation Study (Real User-Captured Photograph)
 | Variant | TP | FP | FN | Precision | Recall | F1 | Cls Acc | Mean IoU |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **ORACLE (Full)** | **9** | **0** | **0** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **0.6898** |
-| No Colour (`hsv_hist`, `lab_ab_hist`, `lab_l_hist` removed) | 1 | 5 | 8 | 0.1667 | 0.1111 | 0.1333 | 1.0000 | 0.5680 |
-| No Texture (`lbp_hist`, `hog` removed) | 6 | 1 | 3 | 0.8571 | 0.6667 | 0.7500 | 1.0000 | 0.6447 |
-| No Shape (`shape` removed) | 9 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6898 |
-| Uniform Weights (adaptive weighting disabled) | 9 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6898 |
+| **ORACLE (Full)** | **9** | **1** | **1** | **0.9000** | **0.9000** | **0.9000** | **1.0000** | **0.7565** |
+| No Colour (`hsv_hist`, `lab_ab_hist`, `lab_l_hist` removed) | 3 | 1 | 7 | 0.7500 | 0.3000 | 0.4286 | 1.0000 | 0.7699 |
+| No Texture (`lbp_hist`, `hog` removed) | 9 | 2 | 1 | 0.8182 | 0.9000 | 0.8571 | 1.0000 | 0.7565 |
+| No Shape (`shape` removed) | 9 | 2 | 1 | 0.8182 | 0.9000 | 0.8571 | 1.0000 | 0.7640 |
+| Uniform Weights (adaptive weighting disabled) | 9 | 1 | 1 | 0.9000 | 0.9000 | 0.9000 | 1.0000 | 0.7565 |
 
 *Observations*:
-- Removing **colour** collapses F1 from `0.9474` to `0.1333`.
-- Removing **texture** (`lbp_hist`, `hog`) drops recall from `1.0000` to `0.6667` (`F1: 0.9474 -> 0.7059`), confirming that peel texture and gradient structure are critical alongside colour.
-- The simple single-scale baseline fails completely (`0/9` at IoU ≥ 0.50) because the wooden cutting board merges with the fruits without center-surround saliency and distance-transform splitting.
+- Removing **colour** collapses recall from `0.9000` to `0.3000` (`F1: 0.9000 -> 0.4286`).
+- Removing **texture** or **shape** introduces an extra false positive (`F1: 0.9000 -> 0.8571`).
+- ORACLE outperforms the simple baseline by **+0.3286 F1** (`0.9000 vs 0.5714`) by separating touching/clustered fruits and rejecting background clutter.
 
 ---
 
@@ -38,11 +38,11 @@ Executed `python -m pytest -v` on `Python 3.14.10` (`CPU`):
 - `tests/test_oracle_synthetic.py::test_cli_end_to_end` — **PASSED**
 - `tests/test_web_app.py::test_web_app_detect_and_record` — **PASSED**
 
-**Total**: `3 passed in 5.69s`.
+**Total**: `3 passed in 10.04s`.
 
 ---
 
 ## 3. Known Limitations & Failure Cases
-1. **Inter-fruit shadow/gap false positives in tight clusters**: In the 4-orange cluster, one extra `sal+bp+ws` proposal (`#12`) bridged the shadow/gap between three adjacent oranges (`IoU < 0.35` with each individual orange, so standard pairwise IoU NMS did not suppress it).
-2. **Heavily occluded fruits (>50%)**: Power-diagram splitting relies on distinct distance-transform peaks per fruit.
-3. **Exemplar representativeness**: Multi-modal appearances (such as both red-striped and yellow-green apples in the Guardex photograph) require at least one exemplar per distinct appearance mode.
+1. **Clustered center-fruit box shift**: In the tight 5-apple cluster, center apple `#10` (`(481, 236, 218, 145)`) had `IoU < 0.50` against its tight ground-truth box (`1 FP, 1 FN` at `IoU >= 0.50`), though all 5 apples and 5 oranges were individually localized and 100% accurately classified.
+2. **Specular glare on glossy dark surfaces**: Downweighting `L*` in border saliency prevented the granite glare spot from merging with the bottom-right orange, though heavy glare can still widen nearby proposals.
+3. **CPU runtime on dense multi-scale proposals**: ~4–9 s on `1024×768` when many edge/backprojection proposals are generated.

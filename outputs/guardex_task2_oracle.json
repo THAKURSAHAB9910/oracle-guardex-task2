@@ -1,657 +1,657 @@
 {
   "image_shape": {
-    "height": 576,
+    "height": 768,
     "width": 1024,
     "channels": 3
   },
   "summary": {
     "class_counts": {
-      "apple": 4,
+      "apple": 5,
       "orange": 5
     },
-    "total_recognized_fruits": 9,
+    "total_recognized_fruits": 10,
     "ambiguous_count": 0,
-    "unknown_count": 8,
+    "unknown_count": 7,
     "total_candidates_kept": 17,
-    "elapsed_ms": 1590.53
+    "elapsed_ms": 5142.4
   },
   "adaptive_feature_weights": {
-    "hsv_hist": 0.2347,
-    "lab_ab_hist": 0.2316,
-    "lab_l_hist": 0.1393,
-    "lbp_hist": 0.1599,
-    "hog": 0.1153,
-    "shape": 0.1192
+    "hsv_hist": 0.2733,
+    "lab_ab_hist": 0.2293,
+    "lab_l_hist": 0.1765,
+    "lbp_hist": 0.104,
+    "hog": 0.1191,
+    "shape": 0.0978
   },
   "detections": [
     {
       "id": 1,
       "label": "unknown",
-      "score": 0.2132,
+      "score": 0.12,
       "bbox": {
         "x": 64,
-        "y": 23,
-        "w": 60,
-        "h": 62
+        "y": 0,
+        "w": 94,
+        "h": 51
       },
       "class_scores": {
-        "apple": 0.2132,
-        "orange": 0.168
+        "apple": 0.12,
+        "orange": 0.1133
       },
-      "margin": 0.0453,
+      "margin": 0.0067,
       "is_uncertain": true,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.2244,
-          "lab_ab_hist": 0.1721,
-          "lab_l_hist": 0.2671,
-          "lbp_hist": 0.4403,
-          "hog": 0.4472,
-          "shape": 0.601
+          "hsv_hist": 0.1205,
+          "lab_ab_hist": 0.1539,
+          "lab_l_hist": 0.1697,
+          "lbp_hist": 0.3507,
+          "hog": 0.4406,
+          "shape": 0.5144
         },
         "orange": {
-          "hsv_hist": 0.2006,
-          "lab_ab_hist": 0.1542,
-          "lab_l_hist": 0.21,
-          "lbp_hist": 0.2804,
-          "hog": 0.4412,
-          "shape": 0.57
+          "hsv_hist": 0.119,
+          "lab_ab_hist": 0.1556,
+          "lab_l_hist": 0.1215,
+          "lbp_hist": 0.3205,
+          "hog": 0.3805,
+          "shape": 0.6231
         }
       },
       "proposal_source": "edges+ws",
-      "boundary_edge_support": 0.5484
+      "boundary_edge_support": 0.4289
     },
     {
       "id": 2,
       "label": "unknown",
-      "score": 0.2338,
+      "score": 0.1493,
       "bbox": {
-        "x": 211,
+        "x": 126,
         "y": 0,
-        "w": 48,
-        "h": 37
+        "w": 64,
+        "h": 60
       },
       "class_scores": {
-        "apple": 0.2338,
-        "orange": 0.1632
+        "apple": 0.1493,
+        "orange": 0.1243
       },
-      "margin": 0.0706,
+      "margin": 0.0249,
       "is_uncertain": true,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.3048,
-          "lab_ab_hist": 0.196,
-          "lab_l_hist": 0.2469,
-          "lbp_hist": 0.3356,
-          "hog": 0.4276,
-          "shape": 0.5109
+          "hsv_hist": 0.137,
+          "lab_ab_hist": 0.1802,
+          "lab_l_hist": 0.158,
+          "lbp_hist": 0.5147,
+          "hog": 0.5083,
+          "shape": 0.5524
         },
         "orange": {
-          "hsv_hist": 0.2817,
-          "lab_ab_hist": 0.1651,
-          "lab_l_hist": 0.1376,
-          "lbp_hist": 0.3303,
-          "hog": 0.4161,
-          "shape": 0.542
+          "hsv_hist": 0.1244,
+          "lab_ab_hist": 0.1616,
+          "lab_l_hist": 0.1287,
+          "lbp_hist": 0.4876,
+          "hog": 0.4602,
+          "shape": 0.4612
         }
       },
       "proposal_source": "saliency+ws",
-      "boundary_edge_support": 0.2985
+      "boundary_edge_support": 0.407
     },
     {
       "id": 3,
       "label": "unknown",
-      "score": 0.2424,
+      "score": 0.1437,
       "bbox": {
-        "x": 0,
-        "y": 117,
-        "w": 112,
-        "h": 57
+        "x": 187,
+        "y": 0,
+        "w": 74,
+        "h": 77
       },
       "class_scores": {
-        "apple": 0.2424,
-        "orange": 0.1329
+        "apple": 0.1437,
+        "orange": 0.1388
       },
-      "margin": 0.1094,
+      "margin": 0.0049,
       "is_uncertain": true,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.2567,
-          "lab_ab_hist": 0.1903,
-          "lab_l_hist": 0.3361,
-          "lbp_hist": 0.3882,
-          "hog": 0.4161,
-          "shape": 0.6462
+          "hsv_hist": 0.1276,
+          "lab_ab_hist": 0.1709,
+          "lab_l_hist": 0.1637,
+          "lbp_hist": 0.4622,
+          "hog": 0.4869,
+          "shape": 0.7447
         },
         "orange": {
-          "hsv_hist": 0.207,
-          "lab_ab_hist": 0.1695,
-          "lab_l_hist": 0.1164,
-          "lbp_hist": 0.3441,
-          "hog": 0.4363,
-          "shape": 0.4482
+          "hsv_hist": 0.1282,
+          "lab_ab_hist": 0.1623,
+          "lab_l_hist": 0.1862,
+          "lbp_hist": 0.4616,
+          "hog": 0.4197,
+          "shape": 0.6549
         }
       },
-      "proposal_source": "saliency",
-      "boundary_edge_support": 0.4452
+      "proposal_source": "saliency+ws",
+      "boundary_edge_support": 0.3326
     },
     {
       "id": 4,
-      "label": "apple",
-      "score": 0.5429,
+      "label": "unknown",
+      "score": 0.1375,
       "bbox": {
-        "x": 209,
-        "y": 80,
-        "w": 151,
-        "h": 138
+        "x": 256,
+        "y": 0,
+        "w": 49,
+        "h": 47
       },
       "class_scores": {
-        "apple": 0.5429,
-        "orange": 0.2159
+        "apple": 0.1375,
+        "orange": 0.1165
       },
-      "margin": 0.327,
-      "is_uncertain": false,
+      "margin": 0.021,
+      "is_uncertain": true,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.5808,
-          "lab_ab_hist": 0.6371,
-          "lab_l_hist": 0.3015,
-          "lbp_hist": 0.6502,
-          "hog": 0.4607,
-          "shape": 0.5664
+          "hsv_hist": 0.1179,
+          "lab_ab_hist": 0.1446,
+          "lab_l_hist": 0.2749,
+          "lbp_hist": 0.3933,
+          "hog": 0.4968,
+          "shape": 0.7029
         },
         "orange": {
-          "hsv_hist": 0.1787,
-          "lab_ab_hist": 0.1894,
-          "lab_l_hist": 0.2127,
-          "lbp_hist": 0.4434,
-          "hog": 0.5217,
-          "shape": 0.653
+          "hsv_hist": 0.1179,
+          "lab_ab_hist": 0.1463,
+          "lab_l_hist": 0.1442,
+          "lbp_hist": 0.3833,
+          "hog": 0.4307,
+          "shape": 0.5581
         }
       },
-      "proposal_source": "sal+bp+ws",
-      "boundary_edge_support": 0.2392
+      "proposal_source": "edges+ws",
+      "boundary_edge_support": 0.5252
     },
     {
       "id": 5,
-      "label": "apple",
-      "score": 0.6485,
+      "label": "unknown",
+      "score": 0.1213,
       "bbox": {
-        "x": 336,
-        "y": 112,
-        "w": 117,
-        "h": 102
+        "x": 190,
+        "y": 85,
+        "w": 60,
+        "h": 47
       },
       "class_scores": {
-        "apple": 0.6485,
-        "orange": 0.2524
+        "apple": 0.1104,
+        "orange": 0.1213
       },
-      "margin": 0.3961,
-      "is_uncertain": false,
+      "margin": 0.0109,
+      "is_uncertain": true,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.6369,
-          "lab_ab_hist": 0.6868,
-          "lab_l_hist": 0.669,
-          "lbp_hist": 0.7602,
-          "hog": 0.4973,
-          "shape": 0.588
+          "hsv_hist": 0.1232,
+          "lab_ab_hist": 0.1695,
+          "lab_l_hist": 0.098,
+          "lbp_hist": 0.4358,
+          "hog": 0.5312,
+          "shape": 0.6068
         },
         "orange": {
-          "hsv_hist": 0.1917,
-          "lab_ab_hist": 0.1894,
-          "lab_l_hist": 0.5339,
-          "lbp_hist": 0.4147,
-          "hog": 0.534,
-          "shape": 0.5822
+          "hsv_hist": 0.1375,
+          "lab_ab_hist": 0.1896,
+          "lab_l_hist": 0.1158,
+          "lbp_hist": 0.4199,
+          "hog": 0.453,
+          "shape": 0.4863
         }
       },
-      "proposal_source": "saliency",
-      "boundary_edge_support": 0.2058
+      "proposal_source": "edges+ws",
+      "boundary_edge_support": 0.4119
     },
     {
       "id": 6,
-      "label": "orange",
-      "score": 0.5305,
+      "label": "unknown",
+      "score": 0.1242,
       "bbox": {
-        "x": 557,
-        "y": 102,
-        "w": 172,
-        "h": 153
+        "x": 205,
+        "y": 117,
+        "w": 77,
+        "h": 51
       },
       "class_scores": {
-        "apple": 0.3026,
-        "orange": 0.5305
+        "apple": 0.1242,
+        "orange": 0.1233
       },
-      "margin": 0.228,
-      "is_uncertain": false,
+      "margin": 0.0009,
+      "is_uncertain": true,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.2397,
-          "lab_ab_hist": 0.2253,
-          "lab_l_hist": 0.378,
-          "lbp_hist": 0.5697,
-          "hog": 0.4433,
-          "shape": 0.5798
+          "hsv_hist": 0.1207,
+          "lab_ab_hist": 0.1699,
+          "lab_l_hist": 0.1244,
+          "lbp_hist": 0.479,
+          "hog": 0.4542,
+          "shape": 0.5413
         },
         "orange": {
-          "hsv_hist": 0.7364,
-          "lab_ab_hist": 0.4939,
-          "lab_l_hist": 0.3735,
-          "lbp_hist": 0.429,
-          "hog": 0.528,
-          "shape": 0.5766
+          "hsv_hist": 0.1402,
+          "lab_ab_hist": 0.1904,
+          "lab_l_hist": 0.1102,
+          "lbp_hist": 0.4907,
+          "hog": 0.4155,
+          "shape": 0.6248
         }
       },
-      "proposal_source": "backproj+ws",
-      "boundary_edge_support": 0.254
+      "proposal_source": "edges+ws",
+      "boundary_edge_support": 0.6466
     },
     {
       "id": 7,
-      "label": "orange",
-      "score": 0.6228,
+      "label": "apple",
+      "score": 0.5837,
       "bbox": {
-        "x": 653,
-        "y": 137,
-        "w": 191,
-        "h": 115
+        "x": 367,
+        "y": 124,
+        "w": 135,
+        "h": 138
       },
       "class_scores": {
-        "apple": 0.309,
-        "orange": 0.6228
+        "apple": 0.5837,
+        "orange": 0.1713
       },
-      "margin": 0.3137,
+      "margin": 0.4123,
       "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.2326,
-          "lab_ab_hist": 0.219,
-          "lab_l_hist": 0.466,
-          "lbp_hist": 0.5121,
-          "hog": 0.518,
-          "shape": 0.6716
+          "hsv_hist": 0.6496,
+          "lab_ab_hist": 0.6774,
+          "lab_l_hist": 0.2909,
+          "lbp_hist": 0.7886,
+          "hog": 0.6464,
+          "shape": 0.5463
         },
         "orange": {
-          "hsv_hist": 0.8386,
-          "lab_ab_hist": 0.5974,
-          "lab_l_hist": 0.4379,
-          "lbp_hist": 0.5284,
-          "hog": 0.5955,
-          "shape": 0.6733
+          "hsv_hist": 0.1947,
+          "lab_ab_hist": 0.1787,
+          "lab_l_hist": 0.1511,
+          "lbp_hist": 0.5804,
+          "hog": 0.4876,
+          "shape": 0.5269
         }
       },
-      "proposal_source": "saliency+ws",
-      "boundary_edge_support": 0.1097
+      "proposal_source": "saliency",
+      "boundary_edge_support": 0.3609
     },
     {
       "id": 8,
-      "label": "apple",
-      "score": 0.469,
+      "label": "orange",
+      "score": 0.4993,
       "bbox": {
-        "x": 121,
-        "y": 165,
-        "w": 220,
-        "h": 161
+        "x": 549,
+        "y": 130,
+        "w": 159,
+        "h": 153
       },
       "class_scores": {
-        "apple": 0.469,
-        "orange": 0.237
+        "apple": 0.2848,
+        "orange": 0.4993
       },
-      "margin": 0.232,
+      "margin": 0.2145,
       "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.4968,
-          "lab_ab_hist": 0.504,
-          "lab_l_hist": 0.2601,
-          "lbp_hist": 0.7048,
-          "hog": 0.5094,
-          "shape": 0.5451
+          "hsv_hist": 0.2124,
+          "lab_ab_hist": 0.2525,
+          "lab_l_hist": 0.5118,
+          "lbp_hist": 0.4975,
+          "hog": 0.5429,
+          "shape": 0.4483
         },
         "orange": {
-          "hsv_hist": 0.222,
-          "lab_ab_hist": 0.1873,
-          "lab_l_hist": 0.2631,
-          "lbp_hist": 0.4932,
-          "hog": 0.5625,
-          "shape": 0.5251
+          "hsv_hist": 0.7052,
+          "lab_ab_hist": 0.4605,
+          "lab_l_hist": 0.273,
+          "lbp_hist": 0.6091,
+          "hog": 0.5595,
+          "shape": 0.4623
         }
       },
-      "proposal_source": "saliency+ws",
-      "boundary_edge_support": 0.1526
+      "proposal_source": "backproj+ws",
+      "boundary_edge_support": 0.3431
     },
     {
       "id": 9,
-      "label": "orange",
-      "score": 0.5747,
+      "label": "apple",
+      "score": 0.5335,
       "bbox": {
-        "x": 441,
-        "y": 167,
-        "w": 191,
-        "h": 167
+        "x": 228,
+        "y": 217,
+        "w": 230,
+        "h": 162
       },
       "class_scores": {
-        "apple": 0.3393,
-        "orange": 0.5747
+        "apple": 0.5335,
+        "orange": 0.2369
       },
-      "margin": 0.2354,
+      "margin": 0.2966,
       "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.261,
-          "lab_ab_hist": 0.2507,
-          "lab_l_hist": 0.3563,
-          "lbp_hist": 0.5552,
-          "hog": 0.4889,
-          "shape": 0.5651
+          "hsv_hist": 0.5458,
+          "lab_ab_hist": 0.5654,
+          "lab_l_hist": 0.3809,
+          "lbp_hist": 0.5831,
+          "hog": 0.4985,
+          "shape": 0.7322
         },
         "orange": {
-          "hsv_hist": 0.8582,
-          "lab_ab_hist": 0.5137,
-          "lab_l_hist": 0.3417,
-          "lbp_hist": 0.5093,
-          "hog": 0.5628,
-          "shape": 0.6033
+          "hsv_hist": 0.2153,
+          "lab_ab_hist": 0.203,
+          "lab_l_hist": 0.2739,
+          "lbp_hist": 0.5843,
+          "hog": 0.4122,
+          "shape": 0.543
         }
       },
-      "proposal_source": "saliency+ws",
-      "boundary_edge_support": 0.2292
+      "proposal_source": "sal+bp+ws",
+      "boundary_edge_support": 0.2003
     },
     {
       "id": 10,
       "label": "apple",
-      "score": 0.4848,
+      "score": 0.5266,
       "bbox": {
-        "x": 288,
-        "y": 223,
-        "w": 193,
-        "h": 170
+        "x": 481,
+        "y": 236,
+        "w": 218,
+        "h": 145
       },
       "class_scores": {
-        "apple": 0.4848,
-        "orange": 0.215
+        "apple": 0.5266,
+        "orange": 0.2637
       },
-      "margin": 0.2697,
+      "margin": 0.2629,
       "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.4575,
-          "lab_ab_hist": 0.5711,
-          "lab_l_hist": 0.2871,
-          "lbp_hist": 0.6518,
-          "hog": 0.5067,
-          "shape": 0.4154
+          "hsv_hist": 0.5589,
+          "lab_ab_hist": 0.4937,
+          "lab_l_hist": 0.3544,
+          "lbp_hist": 0.6536,
+          "hog": 0.5152,
+          "shape": 0.7664
         },
         "orange": {
-          "hsv_hist": 0.2419,
-          "lab_ab_hist": 0.1999,
-          "lab_l_hist": 0.1646,
-          "lbp_hist": 0.525,
-          "hog": 0.5791,
-          "shape": 0.5316
+          "hsv_hist": 0.2928,
+          "lab_ab_hist": 0.2063,
+          "lab_l_hist": 0.2889,
+          "lbp_hist": 0.6117,
+          "hog": 0.3894,
+          "shape": 0.5872
         }
       },
-      "proposal_source": "saliency+ws",
-      "boundary_edge_support": 0.0591
+      "proposal_source": "backproj+ws",
+      "boundary_edge_support": 0.214
     },
     {
       "id": 11,
       "label": "orange",
-      "score": 0.5701,
+      "score": 0.4353,
       "bbox": {
-        "x": 642,
-        "y": 244,
-        "w": 198,
-        "h": 149
+        "x": 563,
+        "y": 255,
+        "w": 256,
+        "h": 196
       },
       "class_scores": {
-        "apple": 0.3115,
-        "orange": 0.5701
+        "apple": 0.3094,
+        "orange": 0.4353
       },
-      "margin": 0.2586,
+      "margin": 0.1259,
       "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.2385,
-          "lab_ab_hist": 0.2225,
-          "lab_l_hist": 0.5048,
-          "lbp_hist": 0.5062,
-          "hog": 0.5087,
-          "shape": 0.5927
+          "hsv_hist": 0.2404,
+          "lab_ab_hist": 0.2558,
+          "lab_l_hist": 0.3699,
+          "lbp_hist": 0.4718,
+          "hog": 0.4617,
+          "shape": 0.678
         },
         "orange": {
-          "hsv_hist": 0.7839,
-          "lab_ab_hist": 0.5238,
-          "lab_l_hist": 0.4028,
-          "lbp_hist": 0.5462,
-          "hog": 0.5445,
-          "shape": 0.5437
-        }
-      },
-      "proposal_source": "saliency+ws",
-      "boundary_edge_support": 0.0607
-    },
-    {
-      "id": 12,
-      "label": "orange",
-      "score": 0.5341,
-      "bbox": {
-        "x": 534,
-        "y": 341,
-        "w": 175,
-        "h": 164
-      },
-      "class_scores": {
-        "apple": 0.2824,
-        "orange": 0.5341
-      },
-      "margin": 0.2517,
-      "is_uncertain": false,
-      "feature_similarities": {
-        "apple": {
-          "hsv_hist": 0.2423,
-          "lab_ab_hist": 0.2214,
-          "lab_l_hist": 0.2624,
-          "lbp_hist": 0.5512,
-          "hog": 0.5103,
-          "shape": 0.511
-        },
-        "orange": {
-          "hsv_hist": 0.7249,
-          "lab_ab_hist": 0.5145,
-          "lab_l_hist": 0.2819,
-          "lbp_hist": 0.5234,
-          "hog": 0.584,
-          "shape": 0.5379
+          "hsv_hist": 0.6621,
+          "lab_ab_hist": 0.4804,
+          "lab_l_hist": 0.2447,
+          "lbp_hist": 0.4894,
+          "hog": 0.447,
+          "shape": 0.5913
         }
       },
       "proposal_source": "backproj+ws",
-      "boundary_edge_support": 0.2645
+      "boundary_edge_support": 0.2878
+    },
+    {
+      "id": 12,
+      "label": "unknown",
+      "score": 0.3452,
+      "bbox": {
+        "x": 251,
+        "y": 342,
+        "w": 127,
+        "h": 124
+      },
+      "class_scores": {
+        "apple": 0.3452,
+        "orange": 0.2424
+      },
+      "margin": 0.1028,
+      "is_uncertain": true,
+      "feature_similarities": {
+        "apple": {
+          "hsv_hist": 0.4526,
+          "lab_ab_hist": 0.4554,
+          "lab_l_hist": 0.2085,
+          "lbp_hist": 0.518,
+          "hog": 0.5452,
+          "shape": 0.6243
+        },
+        "orange": {
+          "hsv_hist": 0.234,
+          "lab_ab_hist": 0.2085,
+          "lab_l_hist": 0.2188,
+          "lbp_hist": 0.5736,
+          "hog": 0.4215,
+          "shape": 0.5967
+        }
+      },
+      "proposal_source": "backproj+ws",
+      "boundary_edge_support": 0.0747
     },
     {
       "id": 13,
-      "label": "unknown",
-      "score": 0.1543,
+      "label": "apple",
+      "score": 0.5004,
       "bbox": {
-        "x": 0,
-        "y": 407,
-        "w": 83,
-        "h": 85
+        "x": 316,
+        "y": 333,
+        "w": 203,
+        "h": 149
       },
       "class_scores": {
-        "apple": 0.1543,
-        "orange": 0.1088
+        "apple": 0.5004,
+        "orange": 0.2309
       },
-      "margin": 0.0454,
-      "is_uncertain": true,
+      "margin": 0.2696,
+      "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.1834,
-          "lab_ab_hist": 0.1832,
-          "lab_l_hist": 0.145,
-          "lbp_hist": 0.2345,
-          "hog": 0.3709,
-          "shape": 0.6874
+          "hsv_hist": 0.5122,
+          "lab_ab_hist": 0.53,
+          "lab_l_hist": 0.3428,
+          "lbp_hist": 0.642,
+          "hog": 0.4662,
+          "shape": 0.6195
         },
         "orange": {
-          "hsv_hist": 0.1464,
-          "lab_ab_hist": 0.168,
-          "lab_l_hist": 0.1011,
-          "lbp_hist": 0.3077,
-          "hog": 0.3687,
-          "shape": 0.4916
+          "hsv_hist": 0.1975,
+          "lab_ab_hist": 0.1951,
+          "lab_l_hist": 0.3144,
+          "lbp_hist": 0.5727,
+          "hog": 0.3702,
+          "shape": 0.6422
         }
       },
-      "proposal_source": "edges+ws",
-      "boundary_edge_support": 0.5412
+      "proposal_source": "backproj+ws",
+      "boundary_edge_support": 0.3101
     },
     {
       "id": 14,
-      "label": "unknown",
-      "score": 0.125,
+      "label": "orange",
+      "score": 0.488,
       "bbox": {
-        "x": 64,
-        "y": 469,
-        "w": 60,
-        "h": 55
+        "x": 528,
+        "y": 382,
+        "w": 221,
+        "h": 169
       },
       "class_scores": {
-        "apple": 0.125,
-        "orange": 0.1073
+        "apple": 0.2692,
+        "orange": 0.488
       },
-      "margin": 0.0177,
-      "is_uncertain": true,
+      "margin": 0.2187,
+      "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.1816,
-          "lab_ab_hist": 0.1823,
-          "lab_l_hist": 0.1219,
-          "lbp_hist": 0.2683,
-          "hog": 0.4109,
-          "shape": 0.3754
+          "hsv_hist": 0.1983,
+          "lab_ab_hist": 0.22,
+          "lab_l_hist": 0.5,
+          "lbp_hist": 0.5247,
+          "hog": 0.5301,
+          "shape": 0.611
         },
         "orange": {
-          "hsv_hist": 0.1467,
-          "lab_ab_hist": 0.1666,
-          "lab_l_hist": 0.0987,
-          "lbp_hist": 0.3383,
-          "hog": 0.4342,
-          "shape": 0.3891
+          "hsv_hist": 0.6906,
+          "lab_ab_hist": 0.4409,
+          "lab_l_hist": 0.2729,
+          "lbp_hist": 0.5696,
+          "hog": 0.4835,
+          "shape": 0.5575
         }
       },
-      "proposal_source": "edges+ws",
-      "boundary_edge_support": 0.4943
+      "proposal_source": "backproj+ws",
+      "boundary_edge_support": 0.1871
     },
     {
       "id": 15,
-      "label": "unknown",
-      "score": 0.1735,
+      "label": "apple",
+      "score": 0.5692,
       "bbox": {
-        "x": 0,
-        "y": 500,
-        "w": 91,
-        "h": 76
+        "x": 194,
+        "y": 469,
+        "w": 215,
+        "h": 179
       },
       "class_scores": {
-        "apple": 0.1735,
-        "orange": 0.1065
+        "apple": 0.5692,
+        "orange": 0.2019
       },
-      "margin": 0.067,
-      "is_uncertain": true,
+      "margin": 0.3673,
+      "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.1498,
-          "lab_ab_hist": 0.1665,
-          "lab_l_hist": 0.17,
-          "lbp_hist": 0.4395,
-          "hog": 0.4248,
-          "shape": 0.7055
+          "hsv_hist": 0.5575,
+          "lab_ab_hist": 0.6628,
+          "lab_l_hist": 0.3694,
+          "lbp_hist": 0.6844,
+          "hog": 0.5298,
+          "shape": 0.735
         },
         "orange": {
-          "hsv_hist": 0.1431,
-          "lab_ab_hist": 0.1474,
-          "lab_l_hist": 0.0885,
-          "lbp_hist": 0.385,
-          "hog": 0.3845,
-          "shape": 0.6204
+          "hsv_hist": 0.1913,
+          "lab_ab_hist": 0.1969,
+          "lab_l_hist": 0.1795,
+          "lbp_hist": 0.5965,
+          "hog": 0.4872,
+          "shape": 0.5349
         }
       },
-      "proposal_source": "edges",
-      "boundary_edge_support": 0.1266
+      "proposal_source": "saliency+ws",
+      "boundary_edge_support": 0.2386
     },
     {
       "id": 16,
-      "label": "unknown",
-      "score": 0.1308,
+      "label": "orange",
+      "score": 0.4958,
       "bbox": {
-        "x": 105,
-        "y": 499,
-        "w": 58,
-        "h": 53
+        "x": 382,
+        "y": 451,
+        "w": 221,
+        "h": 249
       },
       "class_scores": {
-        "apple": 0.1308,
-        "orange": 0.1083
+        "apple": 0.2855,
+        "orange": 0.4958
       },
-      "margin": 0.0225,
-      "is_uncertain": true,
+      "margin": 0.2103,
+      "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.1811,
-          "lab_ab_hist": 0.1844,
-          "lab_l_hist": 0.1258,
-          "lbp_hist": 0.2802,
-          "hog": 0.3991,
-          "shape": 0.416
+          "hsv_hist": 0.2436,
+          "lab_ab_hist": 0.2313,
+          "lab_l_hist": 0.3192,
+          "lbp_hist": 0.5596,
+          "hog": 0.5063,
+          "shape": 0.4863
         },
         "orange": {
-          "hsv_hist": 0.1464,
-          "lab_ab_hist": 0.1675,
-          "lab_l_hist": 0.0964,
-          "lbp_hist": 0.3532,
-          "hog": 0.4273,
-          "shape": 0.4351
+          "hsv_hist": 0.6241,
+          "lab_ab_hist": 0.5116,
+          "lab_l_hist": 0.2934,
+          "lbp_hist": 0.6254,
+          "hog": 0.4661,
+          "shape": 0.4456
         }
       },
-      "proposal_source": "edges+ws",
-      "boundary_edge_support": 0.4811
+      "proposal_source": "backproj+ws",
+      "boundary_edge_support": 0.1148
     },
     {
       "id": 17,
-      "label": "unknown",
-      "score": 0.2205,
+      "label": "orange",
+      "score": 0.4377,
       "bbox": {
-        "x": 141,
-        "y": 527,
-        "w": 68,
-        "h": 49
+        "x": 586,
+        "y": 537,
+        "w": 198,
+        "h": 199
       },
       "class_scores": {
-        "apple": 0.2205,
-        "orange": 0.1471
+        "apple": 0.2703,
+        "orange": 0.4377
       },
-      "margin": 0.0734,
-      "is_uncertain": true,
+      "margin": 0.1675,
+      "is_uncertain": false,
       "feature_similarities": {
         "apple": {
-          "hsv_hist": 0.1818,
-          "lab_ab_hist": 0.1844,
-          "lab_l_hist": 0.2299,
-          "lbp_hist": 0.4362,
-          "hog": 0.4237,
-          "shape": 0.778
+          "hsv_hist": 0.1917,
+          "lab_ab_hist": 0.2458,
+          "lab_l_hist": 0.584,
+          "lbp_hist": 0.5217,
+          "hog": 0.4471,
+          "shape": 0.6375
         },
         "orange": {
-          "hsv_hist": 0.1458,
-          "lab_ab_hist": 0.1679,
-          "lab_l_hist": 0.1249,
-          "lbp_hist": 0.4589,
-          "hog": 0.4244,
-          "shape": 0.6435
+          "hsv_hist": 0.648,
+          "lab_ab_hist": 0.5061,
+          "lab_l_hist": 0.2458,
+          "lbp_hist": 0.5264,
+          "hog": 0.4128,
+          "shape": 0.579
         }
       },
-      "proposal_source": "edges+ws",
-      "boundary_edge_support": 0.5333
+      "proposal_source": "saliency+ws",
+      "boundary_edge_support": 0.3313
     }
   ]
 }
