@@ -1,10 +1,10 @@
 # Testing and Results — ORACLE
 
 ## 1. Real User-Captured Guardex Task 2 Photograph Evaluation (Observed)
-- **Input Image**: `inputs/guardex_task2_input.jpg` (`1024 × 768`)
+- **Input Image**: `inputs/guardex_real_input.jpg` (`1024 × 768`)
 - **Ground Truth (Manual Annotation)**: `10` fruits total — **5 apples** (red-and-yellow striped) and **5 oranges** on a dark mottled granite countertop with overhead light glare, stainless steel cup, patterned towel, and blue container distractors.
 - **Exemplars Provided**: 2 apple exemplars and 2 orange exemplars.
-- **Outputs Saved**: `outputs/guardex_task2_oracle.png`, `outputs/guardex_task2_oracle.json`, `outputs/guardex_task2_oracle.csv`.
+- **Outputs Saved**: `outputs/guardex_real_oracle.png`, `outputs/guardex_real_oracle.json`, `outputs/guardex_real_oracle.csv`.
 
 ### Detection & Classification Metrics (IoU ≥ 0.50)
 | Method | TP | FP | FN | Precision | Recall | F1 | Cls Acc | Mean IoU | Runtime (CPU) |

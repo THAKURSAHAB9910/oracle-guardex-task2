@@ -13,9 +13,9 @@ htmlcov/
 
 # Outputs & local scratch
 outputs/*
-!outputs/guardex_task2_oracle.png
-!outputs/guardex_task2_oracle.json
-!outputs/guardex_task2_oracle.csv
+!outputs/guardex_real_oracle.png
+!outputs/guardex_real_oracle.json
+!outputs/guardex_real_oracle.csv
 captures/
 *.log
 

@@ -70,7 +70,7 @@ ORACLE is designed for **zero-training, day-one deployment** on CPU-only edge de
 3. **Open-World Quality & Foreign-Object Gating**: Non-matching objects (mugs, towels, packaging, or unknown items) are automatically rejected as `unknown`, while borderline matches are flagged `ambiguous` for human review.
 4. **Audit & Traceability**: Every run records the untouched input image, annotated PNG, per-instance JSON (with per-feature similarity breakdowns and adaptive weights), and CSV for downstream MES/QA logging.
 
-### Real-Photo Benchmark (`inputs/guardex_task2_input.jpg`, `1024×768`, CPU)
+### Real-Photo Benchmark (`inputs/guardex_real_input.jpg`, `1024×768`, CPU)
 - **Detection**: `TP=9/10`, `FP=1`, `FN=1` (**Precision `0.9000`**, **Recall `0.9000`**, **F1 `0.9000`**, **Mean IoU `0.7565`**)
 - **Classification Accuracy**: **`100%`** (`Apple: 5`, `Orange: 5`, `Total: 10`)
 - **Unknown Clutter Rejection**: `7` background regions rejected (`0` background false positives from cup, towel, or glare)
@@ -79,9 +79,9 @@ ORACLE is designed for **zero-training, day-one deployment** on CPU-only edge de
 ### Before & After Annotation
 | Before (Original Input) | After (ORACLE Annotated Output) |
 |---|---|
-| ![Original Guardex Input](inputs/guardex_task2_input.jpg) | ![ORACLE Annotated Output](outputs/guardex_task2_oracle.png) |
+| ![Original Guardex Input](inputs/guardex_real_input.jpg) | ![ORACLE Annotated Output](outputs/guardex_real_oracle.png) |
 
-- **Original Input**: [inputs/guardex_task2_input.jpg](inputs/guardex_task2_input.jpg) (untouched)
-- **Annotated Output**: [outputs/guardex_task2_oracle.png](outputs/guardex_task2_oracle.png) ([JSON](outputs/guardex_task2_oracle.json) | [CSV](outputs/guardex_task2_oracle.csv))
+- **Original Input**: [inputs/guardex_real_input.jpg](inputs/guardex_real_input.jpg) (untouched)
+- **Annotated Output**: [outputs/guardex_real_oracle.png](outputs/guardex_real_oracle.png) ([JSON](outputs/guardex_real_oracle.json) | [CSV](outputs/guardex_real_oracle.csv))
 
 
