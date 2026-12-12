@@ -13,6 +13,7 @@ htmlcov/
 
 # Outputs & local scratch
 outputs/
+captures/
 *.log
 
 # OS / IDE

@@ -34,6 +34,13 @@ python run_oracle.py --image path\to\photo.jpg --output-dir outputs --show
 python run_oracle.py --image path\to\photo.jpg --apple-crops path\to\apples --orange-crops path\to\oranges --output-dir outputs
 ```
 
+### 3. Phone / Browser Camera & Upload UI
+Start the local web server (reachable from your phone on the same Wi-Fi):
+```powershell
+uvicorn web_app:app --host 0.0.0.0 --port 8000
+```
+Open `http://<your-PC-local-IP>:8000` on your phone, capture or upload a photo, draw 1+ Apple and Orange exemplar boxes with your finger, and tap **Run ORACLE**. Each capture records the original input, annotated PNG, JSON, and CSV under `captures/<timestamp>_<name>/`.
+
 ### Optional Flags
 - `--unknown-thresh 0.45`: Minimum confidence score required to accept a known class (below this is marked `unknown`).
 - `--ambiguity-margin 0.07`: Minimum margin between top-2 class scores (below this is marked `ambiguous`).
