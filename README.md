@@ -1,0 +1,54 @@
+# ORACLE — Open-world Recognition through Adaptive Classical Learning and Evidence
+
+ORACLE is a **100% classical computer vision** fruit detection and classification pipeline built for **Guardex Task 2**. Given an arbitrary photograph and user-selected or directory-provided exemplars (`apple`, `orange`), ORACLE locates, separates, classifies, and counts individual fruit instances while rejecting unknown objects and flagging ambiguous matches.
+
+## Compliance Guarantees
+- **Classical CV only**: Uses OpenCV, NumPy, and SciPy only.
+- **No prohibited models**: Zero YOLO, SSD, Faster R-CNN, DETR, SAM, Grounding DINO, OWL-ViT, VLMs, CLIP, pretrained weights, embeddings, or cloud APIs.
+- **No hardcoding**: No fixed fruit positions, expected counts, or image-specific rules.
+- **Original input preserved**: All annotations and outputs are written to new files; the input image is never modified.
+
+## Installation
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### Dependencies (`requirements.txt`)
+- `numpy>=1.26.0`: Array math, vectorized Uniform LBP, HOG, and power-diagram instance splitting.
+- `opencv-python>=4.9.0`: Image I/O, color-space transforms (HSV, CIE Lab), Canny/Sobel edges, morphology, Hu moments, interactive ROI selection (`cv2.selectROIs`), and annotation rendering.
+- `scipy>=1.12.0`: Fast C-level `maximum_filter` for distance-transform peak detection.
+
+## Usage
+
+### 1. Interactive Exemplar Selection (Recommended for a new photograph)
+```powershell
+python run_oracle.py --image path\to\photo.jpg --output-dir outputs --show
+```
+- Draw bounding boxes around one or more **apple** exemplars (`SPACE`/`ENTER` to confirm each box, `ESC` when finished).
+- Repeat for **orange** exemplars.
+
+### 2. Reference Crop Directories
+```powershell
+python run_oracle.py --image path\to\photo.jpg --apple-crops path\to\apples --orange-crops path\to\oranges --output-dir outputs
+```
+
+### Optional Flags
+- `--unknown-thresh 0.45`: Minimum confidence score required to accept a known class (below this is marked `unknown`).
+- `--ambiguity-margin 0.07`: Minimum margin between top-2 class scores (below this is marked `ambiguous`).
+- `--hide-unknown`: Omit `unknown` boxes from the rendered output image (still recorded in JSON/CSV).
+- `--show`: Display the annotated output in an OpenCV window.
+
+## Outputs
+For an input `<name>.jpg`, ORACLE writes to `--output-dir`:
+- `<name>_oracle.png`: Annotated copy with per-instance boxes, IDs, labels, scores, and summary counts.
+- `<name>_oracle.json`: Full structured report including per-feature similarities, adaptive feature weights, counts, and runtime.
+- `<name>_oracle.csv`: Tabular per-instance detections (`id`, `label`, `score`, `x`, `y`, `w`, `h`, class scores, margin, uncertainty flag).
+
+## Verification
+Run the automated synthetic test suite:
+```powershell
+pip install pytest
+python -m pytest -v
+```
