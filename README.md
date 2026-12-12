@@ -54,8 +54,25 @@ For an input `<name>.jpg`, ORACLE writes to `--output-dir`:
 - `<name>_oracle.csv`: Tabular per-instance detections (`id`, `label`, `score`, `x`, `y`, `w`, `h`, class scores, margin, uncertainty flag).
 
 ## Verification
-Run the automated synthetic test suite:
+Run the automated test suite:
 ```powershell
 pip install pytest
 python -m pytest -v
 ```
+
+---
+
+## Practical Real-World Implementation & Edge Deployment
+ORACLE is designed for **zero-training, day-one deployment** on CPU-only edge devices (line cameras, industrial PCs, Raspberry Pi / x86 mini-PCs) when a new SKU or produce variety arrives without labeled training data:
+
+1. **Multi-Modal Exemplar Registration**: Register 1–3 visual exemplars per distinct appearance mode (e.g., both red-striped and yellow-green apples) via interactive ROI selection (`run_oracle.py`), crop folders (`--apple-crops` / `--orange-crops`), or the mobile touch UI (`web_app.py`).
+2. **Textured & Multi-Surface Robustness**: Center-surround Lab saliency + exemplar HSV backprojection + distance-transform peak splitting separate touching items on real wooden, metallic, or conveyor-belt backgrounds.
+3. **Open-World Quality & Foreign-Object Gating**: Non-matching objects (mugs, towels, packaging, or unknown items) are automatically rejected as `unknown`, while borderline matches are flagged `ambiguous` for human review.
+4. **Audit & Traceability**: Every run records the untouched input image, annotated PNG, per-instance JSON (with per-feature similarity breakdowns and adaptive weights), and CSV for downstream MES/QA logging.
+
+### Real-Photo Benchmark (`inputs/guardex_task2_input.jpg`, `1024×576`, CPU)
+- **Detection**: `TP=9/9` (**Recall `1.0000`**, **Precision `0.9000`**, **F1 `0.9474`**, **Mean IoU `0.6898`**)
+- **Classification Accuracy**: **`100%`** (`4/4` apples including yellow-green, `5/5` oranges)
+- **Unknown Clutter Rejection**: `9` background regions rejected (`0` background false positives)
+- **CPU Runtime**: `1.73 s` (vs. `0/9` detections for a single-scale Lab Otsu + mean HSV baseline). See [Testing_and_Results.md](Testing_and_Results.md) for full ablations and known limitations.
+
