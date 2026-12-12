@@ -7,13 +7,13 @@
   "summary": {
     "class_counts": {
       "apple": 4,
-      "orange": 6
+      "orange": 5
     },
-    "total_recognized_fruits": 10,
+    "total_recognized_fruits": 9,
     "ambiguous_count": 0,
-    "unknown_count": 9,
-    "total_candidates_kept": 19,
-    "elapsed_ms": 1531.09
+    "unknown_count": 8,
+    "total_candidates_kept": 17,
+    "elapsed_ms": 1590.53
   },
   "adaptive_feature_weights": {
     "hsv_hist": 0.2347,
@@ -322,43 +322,6 @@
     },
     {
       "id": 9,
-      "label": "unknown",
-      "score": 0.3307,
-      "bbox": {
-        "x": 361,
-        "y": 172,
-        "w": 133,
-        "h": 102
-      },
-      "class_scores": {
-        "apple": 0.3307,
-        "orange": 0.2299
-      },
-      "margin": 0.1008,
-      "is_uncertain": true,
-      "feature_similarities": {
-        "apple": {
-          "hsv_hist": 0.3005,
-          "lab_ab_hist": 0.3984,
-          "lab_l_hist": 0.219,
-          "lbp_hist": 0.5396,
-          "hog": 0.4459,
-          "shape": 0.6809
-        },
-        "orange": {
-          "hsv_hist": 0.4866,
-          "lab_ab_hist": 0.2668,
-          "lab_l_hist": 0.1509,
-          "lbp_hist": 0.3743,
-          "hog": 0.4398,
-          "shape": 0.5995
-        }
-      },
-      "proposal_source": "sal+bp+ws",
-      "boundary_edge_support": 0.1492
-    },
-    {
-      "id": 10,
       "label": "orange",
       "score": 0.5747,
       "bbox": {
@@ -395,7 +358,7 @@
       "boundary_edge_support": 0.2292
     },
     {
-      "id": 11,
+      "id": 10,
       "label": "apple",
       "score": 0.4848,
       "bbox": {
@@ -432,44 +395,7 @@
       "boundary_edge_support": 0.0591
     },
     {
-      "id": 12,
-      "label": "orange",
-      "score": 0.5284,
-      "bbox": {
-        "x": 557,
-        "y": 256,
-        "w": 158,
-        "h": 137
-      },
-      "class_scores": {
-        "apple": 0.3722,
-        "orange": 0.5284
-      },
-      "margin": 0.1562,
-      "is_uncertain": false,
-      "feature_similarities": {
-        "apple": {
-          "hsv_hist": 0.2858,
-          "lab_ab_hist": 0.2725,
-          "lab_l_hist": 0.3583,
-          "lbp_hist": 0.4807,
-          "hog": 0.417,
-          "shape": 0.7211
-        },
-        "orange": {
-          "hsv_hist": 0.743,
-          "lab_ab_hist": 0.492,
-          "lab_l_hist": 0.3392,
-          "lbp_hist": 0.4494,
-          "hog": 0.4723,
-          "shape": 0.6296
-        }
-      },
-      "proposal_source": "sal+bp+ws",
-      "boundary_edge_support": 0.1119
-    },
-    {
-      "id": 13,
+      "id": 11,
       "label": "orange",
       "score": 0.5701,
       "bbox": {
@@ -506,7 +432,7 @@
       "boundary_edge_support": 0.0607
     },
     {
-      "id": 14,
+      "id": 12,
       "label": "orange",
       "score": 0.5341,
       "bbox": {
@@ -543,7 +469,7 @@
       "boundary_edge_support": 0.2645
     },
     {
-      "id": 15,
+      "id": 13,
       "label": "unknown",
       "score": 0.1543,
       "bbox": {
@@ -580,7 +506,7 @@
       "boundary_edge_support": 0.5412
     },
     {
-      "id": 16,
+      "id": 14,
       "label": "unknown",
       "score": 0.125,
       "bbox": {
@@ -617,7 +543,7 @@
       "boundary_edge_support": 0.4943
     },
     {
-      "id": 17,
+      "id": 15,
       "label": "unknown",
       "score": 0.1735,
       "bbox": {
@@ -654,7 +580,7 @@
       "boundary_edge_support": 0.1266
     },
     {
-      "id": 18,
+      "id": 16,
       "label": "unknown",
       "score": 0.1308,
       "bbox": {
@@ -691,7 +617,7 @@
       "boundary_edge_support": 0.4811
     },
     {
-      "id": 19,
+      "id": 17,
       "label": "unknown",
       "score": 0.2205,
       "bbox": {

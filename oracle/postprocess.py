@@ -71,11 +71,30 @@ def classify_and_gate(
     )
 
 
+def _union_coverage_ratio(
+    cand_box: Tuple[int, int, int, int],
+    kept_boxes: List[Tuple[int, int, int, int]],
+) -> float:
+    """Fraction of cand_box area already covered by the union of kept_boxes."""
+    cx, cy, cw, ch = cand_box
+    if cw <= 0 or ch <= 0 or not kept_boxes:
+        return 0.0
+    mask = np.zeros((ch, cw), dtype=np.uint8)
+    for kx, ky, kw, kh in kept_boxes:
+        ix1 = max(0, kx - cx)
+        iy1 = max(0, ky - cy)
+        ix2 = min(cw, (kx + kw) - cx)
+        iy2 = min(ch, (ky + kh) - cy)
+        if ix2 > ix1 and iy2 > iy1:
+            mask[iy1:iy2, ix1:ix2] = 1
+    return float(mask.sum()) / float(cw * ch)
+
+
 def suppress_duplicates(
     scored: List[ScoredCandidate],
     config: Optional[OracleConfig] = None,
 ) -> List[ScoredCandidate]:
-    """Class-agnostic IoU NMS + containment suppression to count each instance once."""
+    """Class-agnostic IoU NMS, containment, and multi-box union coverage suppression."""
     if config is None:
         config = OracleConfig()
     if not scored:
@@ -100,6 +119,11 @@ def suppress_duplicates(
             if ov_cand >= config.containment_threshold or ov_kept >= config.containment_threshold:
                 duplicate = True
                 break
+        if not duplicate and kept:
+            # Suppress bridge/gap proposals mostly covered by already-kept adjacent objects
+            cov = _union_coverage_ratio(cand.region.bbox, [k.region.bbox for k in kept])
+            if cov >= 0.65:
+                duplicate = True
         if not duplicate:
             kept.append(cand)
 

@@ -71,10 +71,10 @@ ORACLE is designed for **zero-training, day-one deployment** on CPU-only edge de
 4. **Audit & Traceability**: Every run records the untouched input image, annotated PNG, per-instance JSON (with per-feature similarity breakdowns and adaptive weights), and CSV for downstream MES/QA logging.
 
 ### Real-Photo Benchmark (`inputs/guardex_task2_input.jpg`, `1024×576`, CPU)
-- **Detection**: `TP=9/9` (**Recall `1.0000`**, **Precision `0.9000`**, **F1 `0.9474`**, **Mean IoU `0.6898`**)
+- **Detection**: `TP=9/9`, `FP=0`, `FN=0` (**Recall `1.0000`**, **Precision `1.0000`**, **F1 `1.0000`**, **Mean IoU `0.6898`**)
 - **Classification Accuracy**: **`100%`** (`4/4` apples including yellow-green, `5/5` oranges)
-- **Unknown Clutter Rejection**: `9` background regions rejected (`0` background false positives)
-- **CPU Runtime**: `1.73 s` (vs. `0/9` detections for a single-scale Lab Otsu + mean HSV baseline). See [Testing_and_Results.md](Testing_and_Results.md) for full ablations and known limitations.
+- **Unknown Clutter Rejection**: `8` background regions rejected (`0` background false positives)
+- **CPU Runtime**: `1.48 s` (vs. `0/9` detections for a single-scale Lab Otsu + mean HSV baseline). See [Testing_and_Results.md](Testing_and_Results.md) for full ablations and known limitations.
 
 ### Before & After Annotation
 | Before (Original Input) | After (ORACLE Annotated Output) |

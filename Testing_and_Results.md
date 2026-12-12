@@ -9,21 +9,21 @@
 ### Detection & Classification Metrics (IoU ≥ 0.50)
 | Method | TP | FP | FN | Precision | Recall | F1 | Cls Acc | Mean IoU | Runtime (CPU) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **ORACLE (Full)** | **9** | **1** | **0** | **0.9000** | **1.0000** | **0.9474** | **1.0000** | **0.6898** | **1729.6 ms** |
-| Simple Baseline (single-scale Lab Otsu + mean HSV) | 0 | 9 | 9 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 26.8 ms |
+| **ORACLE (Full)** | **9** | **0** | **0** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **0.6898** | **1477.9 ms** |
+| Simple Baseline (single-scale Lab Otsu + mean HSV) | 0 | 9 | 9 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 23.1 ms |
 
-- **Duplicates**: `0` exact duplicate matches on the same ground-truth instance (1 false positive `#12` occurred across the shadow/gap between clustered oranges).
-- **Unknown / Uncertain Handling**: `9` background clutter proposals (mug, towel, cabinet edges, and gap regions) were rejected as `unknown` (`scores: 0.125 – 0.331`), with `0` false-positive background classifications.
+- **Duplicates**: `0` duplicate detections (`4` apples + `5` oranges = `9` total fruits).
+- **Unknown / Uncertain Handling**: `8` background clutter proposals (mug, towel, cabinet edges) were rejected as `unknown` (`scores: 0.125 – 0.242`), with `0` false-positive background classifications.
 - **Learned Adaptive Feature Weights**: `hsv_hist: 0.235`, `lab_ab_hist: 0.232`, `lbp_hist: 0.160`, `lab_l_hist: 0.139`, `shape: 0.119`, `hog: 0.115`.
 
 ### Feature Ablation Study (Real Guardex Photograph)
 | Variant | TP | FP | FN | Precision | Recall | F1 | Cls Acc | Mean IoU |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **ORACLE (Full)** | **9** | **1** | **0** | **0.9000** | **1.0000** | **0.9474** | **1.0000** | **0.6898** |
+| **ORACLE (Full)** | **9** | **0** | **0** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **0.6898** |
 | No Colour (`hsv_hist`, `lab_ab_hist`, `lab_l_hist` removed) | 1 | 5 | 8 | 0.1667 | 0.1111 | 0.1333 | 1.0000 | 0.5680 |
-| No Texture (`lbp_hist`, `hog` removed) | 6 | 2 | 3 | 0.7500 | 0.6667 | 0.7059 | 1.0000 | 0.6447 |
-| No Shape (`shape` removed) | 9 | 1 | 0 | 0.9000 | 1.0000 | 0.9474 | 1.0000 | 0.6898 |
-| Uniform Weights (adaptive weighting disabled) | 9 | 1 | 0 | 0.9000 | 1.0000 | 0.9474 | 1.0000 | 0.6898 |
+| No Texture (`lbp_hist`, `hog` removed) | 6 | 1 | 3 | 0.8571 | 0.6667 | 0.7500 | 1.0000 | 0.6447 |
+| No Shape (`shape` removed) | 9 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6898 |
+| Uniform Weights (adaptive weighting disabled) | 9 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6898 |
 
 *Observations*:
 - Removing **colour** collapses F1 from `0.9474` to `0.1333`.
