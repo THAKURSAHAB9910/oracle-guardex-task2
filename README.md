@@ -76,3 +76,12 @@ ORACLE is designed for **zero-training, day-one deployment** on CPU-only edge de
 - **Unknown Clutter Rejection**: `9` background regions rejected (`0` background false positives)
 - **CPU Runtime**: `1.73 s` (vs. `0/9` detections for a single-scale Lab Otsu + mean HSV baseline). See [Testing_and_Results.md](Testing_and_Results.md) for full ablations and known limitations.
 
+### Before & After Annotation
+| Before (Original Input) | After (ORACLE Annotated Output) |
+|---|---|
+| ![Original Guardex Input](inputs/guardex_task2_input.jpg) | ![ORACLE Annotated Output](outputs/guardex_task2_oracle.png) |
+
+- **Original Input**: [inputs/guardex_task2_input.jpg](inputs/guardex_task2_input.jpg) (untouched)
+- **Annotated Output**: [outputs/guardex_task2_oracle.png](outputs/guardex_task2_oracle.png) ([JSON](outputs/guardex_task2_oracle.json) | [CSV](outputs/guardex_task2_oracle.csv))
+
+

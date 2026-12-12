@@ -12,7 +12,10 @@ env/
 htmlcov/
 
 # Outputs & local scratch
-outputs/
+outputs/*
+!outputs/guardex_task2_oracle.png
+!outputs/guardex_task2_oracle.json
+!outputs/guardex_task2_oracle.csv
 captures/
 *.log
 
